@@ -1,7 +1,8 @@
-# Interactive CV — Beginner Course
+# Interactive CV — Finished Example
+
+Reference solution for the beginner CV course.
 
 - **Deployed CV:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/)
-- **Explanations:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation/)
 - **Setup guide** (step-by-step): [courses.kremstaler-digitalhilfe.at — Setup](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/setup-guide.html)
 - **Deploy guide** (GitHub Pages): [courses.kremstaler-digitalhilfe.at — Deploy](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/deploy-guide.html)
 
@@ -22,8 +23,6 @@ npm run dev
 
 4. Open the URL shown in the terminal (usually **http://localhost:4321/astro-beginner-cv**).
 
-The CV is that address. A second page explains Astro and the file structure: **http://localhost:4321/astro-beginner-cv/structure-explanation**.
-
 Other useful commands:
 
 | Command           | Action                                      |
@@ -33,42 +32,17 @@ Other useful commands:
 
 ---
 
-## Structure explanation
-
-**http://localhost:4321/astro-beginner-cv/structure-explanation** — only while `npm run dev` is running.
-
-This page is the `Explanation` component (`src/components/Explanation.astro`), shown by `src/pages/structure-explanation.astro`. German beginner guide in two parts:
-
-1. **Was ist Astro?** — short overview (what Astro is, what it can do, including UI islands from React/Vue/etc.)
-2. **Ein Astro-Bauteil** — where HTML, CSS, and JavaScript go inside one `.astro` file
-
-An illustrated file map shows the four zones, top to bottom:
-
-- **JavaScript between `---`** — only when the page is created (imports, props, variables); not sent as-is to the browser
-- **HTML** — the visible structure; `{ }` drops in a value from the top
-- **CSS in `<style>`** — applies only to this component, not the whole page
-- **JavaScript in `<script>`** — ends up in the finished HTML and runs in the browser
-
-Compare with a commented sample file (**Code anschauen**): [ExampleComponent.astro](https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/blob/main/src/components/ExampleComponent.astro) — learning only, not used on the site.
-
-Each zone also notes when something belongs in a shared/global file instead (e.g. `cv-global-styles.css`). The CV page itself is unchanged.
-
----
-
 ## Project structure
 
 ```text
 /
 ├── public/
 │   ├── images/me.png     ← your profile photo
-│   ├── images/goal.png   ← used on the structure-explanation page
 │   └── cv-pdf/           ← put your PDF here
 ├── src/
 │   ├── data/cv-raw-data.json      ← your CV content (language, titles, aria, lists…)
 │   ├── types/cv.ts       ← data shapes (usually leave alone)
 │   ├── components/
-│   │   ├── Explanation.astro          ← overview + was kommt wohin (DE)
-│   │   ├── ExampleComponent.astro     ← learning sample (not used on the site)
 │   │   ├── sections/                  ← CV page blocks
 │   │   │   ├── SectionProfile.astro
 │   │   │   ├── SectionExperience.astro
@@ -86,10 +60,9 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 │   │       ├── SoftSkills.astro
 │   │       ├── Languages.astro
 │   │       ├── GeneralInformation.astro
-│   │       └── DownloadButton.astro   ← PDF button exercise
+│   │       └── DownloadButton.astro   ← PDF button
 │   ├── layouts/Layout.astro
 │   ├── pages/index.astro ← assembles the page from JSON
-│   ├── pages/structure-explanation.astro ← lesson page at /structure-explanation
 │   ├── styles/cv-global-styles.css  ← shared palette + page layout
 │   └── scripts/cv-global-actions.js ← global JS (e.g. fireConfetti)
 └── package.json
@@ -101,7 +74,6 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 | `src/types/cv.ts` | TypeScript shapes for the JSON (do not edit) |
 | `src/components/sections/` | CV sections assembled by `index.astro` |
 | `src/components/shared/` | Smaller reusable pieces (nav, card, skills, …) |
-| `src/pages/structure-explanation.astro` | Lesson page. Open **http://localhost:4321/astro-beginner-cv/structure-explanation** while the dev server is running |
 | `src/styles/cv-global-styles.css` | Shared colors, fonts, page sheet |
 | `src/components/**/*.astro` `<style>` | Styles that belong to one component only (e.g. Card border) |
 | `src/scripts/cv-global-actions.js` | Global JS helpers (e.g. `fireConfetti`) |
@@ -116,10 +88,10 @@ Each zone also notes when something belongs in a shared/global file instead (e.g
 - **`public/images/me.png`** — your photo (keep it small, under 150 KB; write a clear `photo.alt` in JSON)
 - **`src/styles/cv-global-styles.css`** — change colors/fonts in the `CUSTOMIZE` zone (`--purple` for decoration, `--purple-text` for AAA text)
 - **Component `<style>` blocks** — change look of one component (example: Card border in `Card.astro`)
-- **`src/components/shared/DownloadButton.astro`** — build the PDF download button (starter leaves a placeholder on purpose)
+- **`src/components/shared/DownloadButton.astro`** — PDF download button
 - **`public/cv-pdf/`** — place your PDF file here (e.g. `cv.pdf`)
 
-Demo person in the starter: **Lorem Musterfrau** — replace her with you.
+Demo person: **Lorem Musterfrau** — replace her with you.
 
 ---
 
@@ -195,8 +167,6 @@ Same knobs as [js-confetti](https://github.com/loonywizard/js-confetti):
 - `src/types/cv.ts` — TypeScript interfaces for the CV data
 - The **DO NOT EDIT** section of `cv-global-styles.css`
 - Component logic (loops / props) — read it to learn; don’t rewrite it for the basic tasks
-
-The PDF **button markup is left as a placeholder on purpose** in `DownloadButton.astro` — the download section is already wired; you add the real `<a>` / button yourself.
 
 ---
 
